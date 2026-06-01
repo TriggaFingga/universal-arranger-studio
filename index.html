@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Arranger Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;520;650;760;820&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="brand-mark">
+            <span class="mark-bars"><i></i><i></i><i></i><i></i></span>
+            <span>Universal Arranger</span>
+          </div>
+          <h1>Compose Across Genres</h1>
+          <p>
+            Build grooves, chords, basslines, and hooks in one focused studio.
+          </p>
+        </div>
+
+        <section class="transport-card" aria-label="播放控制">
+          <div class="transport-meta">
+            <span id="currentGenrePill">Pop Session</span>
+            <strong id="currentBpmReadout">104 BPM</strong>
+          </div>
+          <div class="transport">
+            <button id="playBtn" class="primary">播放</button>
+            <button id="stopBtn">停止</button>
+            <button id="randomizeBtn">靈感變奏</button>
+            <button id="shareBtn">複製作品連結</button>
+          </div>
+          <p id="shareStatus" class="share-status" role="status"></p>
+        </section>
+      </header>
+
+      <section class="control-strip" aria-label="全域設定">
+        <label>
+          <span>樂種</span>
+          <select id="genreSelect"></select>
+        </label>
+        <label>
+          <span>BPM</span>
+          <input id="bpmInput" type="number" min="50" max="220" step="1" />
+        </label>
+        <label>
+          <span>調性</span>
+          <select id="keySelect"></select>
+        </label>
+        <label>
+          <span>段落</span>
+          <select id="sectionSelect">
+            <option value="intro">Intro</option>
+            <option value="verse">Verse</option>
+            <option value="chorus">Chorus</option>
+            <option value="bridge">Bridge</option>
+            <option value="drop">Drop</option>
+          </select>
+        </label>
+        <label class="swing-control">
+          <span>Swing <b id="swingValue">0%</b></span>
+          <input id="swingInput" type="range" min="0" max="0.45" step="0.01" />
+        </label>
+      </section>
+
+      <section class="arrangement" aria-label="編曲時間軸">
+        <div class="section-row">
+          <button data-section="intro">Intro</button>
+          <button data-section="verse">Verse</button>
+          <button data-section="chorus">Chorus</button>
+          <button data-section="bridge">Bridge</button>
+          <button data-section="drop">Drop</button>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel genre-panel">
+          <div class="panel-heading">
+            <span>Palette</span>
+            <h2>風格模板</h2>
+          </div>
+          <div id="genreCards" class="genre-cards"></div>
+        </aside>
+
+        <section class="sequencer" aria-label="步進編曲器">
+          <div class="sequencer-head">
+            <div>
+              <span>Pattern Grid</span>
+              <h2>16 Step Sequencer</h2>
+            </div>
+            <div class="step-numbers" id="stepNumbers"></div>
+          </div>
+          <div id="tracks" class="tracks"></div>
+        </section>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel chord-panel">
+          <div class="panel-title">
+            <div class="panel-heading">
+              <span>Harmony</span>
+              <h2>和弦進行</h2>
+            </div>
+            <button id="applyChordsBtn">套用到 Pad</button>
+          </div>
+          <div id="chordPads" class="chord-pads"></div>
+        </div>
+
+        <div class="panel advice-panel">
+          <div class="panel-heading">
+            <span>Direction</span>
+            <h2>編曲建議</h2>
+          </div>
+          <ul id="tips" class="tips"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
